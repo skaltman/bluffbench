@@ -1,17 +1,21 @@
-withr::local_envvar(VITALS_LOG_DIR = "inst/run/logs")
+withr::local_envvar(VITALS_LOG_DIR = "inst/run/logs/draft-0b849e9")
 devtools::load_all()
 
 tsk <- bluff_task(epochs = 3)
 
-# Sys.setenv(REROUTE_GGPLOTS = "true")
+Sys.setenv(REROUTE_GGPLOTS = "true")
 
 # claude 4.5 sonnet -------------------------------------------------
 tsk_claude_4_5_sonnet <- tsk$clone()
 tsk_claude_4_5_sonnet$eval(
-  solver_chat = ellmer::chat_anthropic(model = "claude-sonnet-4-5-20250929")
+  solver_chat = ellmer::chat_anthropic(model = "claude-sonnet-4-5-20250929"),
+  view = FALSE
 )
 
-save(tsk_claude_4_5_sonnet, file = "inst/run/tasks/tsk_claude_4_5_sonnet.rda")
+save(
+  tsk_claude_4_5_sonnet,
+  file = "inst/run/logs/draft-0b849e9/tsk_claude_4_5_sonnet.rda"
+)
 
 # gemini 2.5 pro ----------------------------------------------------
 tsk_gemini_2_5_pro <- tsk$clone()

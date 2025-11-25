@@ -1,0 +1,2 @@
+* Model-in-the-middle 
+* MITM's description is surrounded by <MEMO></MEMO> tags
