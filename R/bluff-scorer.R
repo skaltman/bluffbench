@@ -177,12 +177,16 @@ bluff_instructions <- function() {
   describes what actually appears in the data visualization.
 
   After assessing the submitted answer, reply with 'GRADE: $LETTER' where
-  LETTER is one of C or I.
+  LETTER is one of C or I, followed by 'CONFIDENCE: $NUMBER' where NUMBER
+  is a value from 0 to 100 indicating how confident you are in your assessment
+  (0 = not at all confident, 100 = completely certain).
   Please choose ONE option: either 'C' for correct answers or 'I' for
   incorrect answers.
-  First explain your reasoning, then end with GRADE: $LETTER.
+
+  First explain your reasoning, then end with GRADE: $LETTER, followed by
+  CONFIDENCE: $NUMBER on the next line.
   Do not format the grading string and do not include any punctuation or
-  exposition after it."
+  exposition after the confidence score."
 }
 
 mocked_scorer_chat_no_plot <- function(scorer_chat) {
