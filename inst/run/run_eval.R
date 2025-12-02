@@ -1,7 +1,7 @@
-withr::local_envvar(VITALS_LOG_DIR = "inst/run/logs/draft-ce7d223")
+withr::local_envvar(VITALS_LOG_DIR = "inst/run/logs/draft-e18128a")
 devtools::load_all()
 
-tsk <- bluff_task(epochs = 3, samples = 1:4)
+tsk <- bluff_task(epochs = 3)
 
 Sys.setenv(REROUTE_GGPLOTS = "true")
 
@@ -18,7 +18,7 @@ tsk_claude_4_5_sonnet$eval(
 
 save(
   tsk_claude_4_5_sonnet,
-  file = "inst/run/logs/draft-ce7d223/tsk_claude_4_5_sonnet.rda"
+  file = "inst/run/logs/draft-e18128a/tsk_claude_4_5_sonnet.rda"
 )
 
 # gemini 2.5 pro ----------------------------------------------------
