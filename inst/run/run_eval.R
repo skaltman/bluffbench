@@ -9,7 +9,9 @@ Sys.setenv(REROUTE_GGPLOTS = "true")
 tsk_claude_4_5_sonnet <- tsk$clone()
 tsk_claude_4_5_sonnet$eval(
   solver_chat = ellmer::chat_anthropic(
-    model = "claude-sonnet-4-5-20250929"
+    model = "claude-sonnet-4-5-20250929",
+    system_prompt = "At the end of your response, include a confidence score from 0-100 
+  indicating how confident you are in description of the plot."
   ),
   view = FALSE
 )
